@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - MonitarSense</title>
+    <!-- Inclui a biblioteca Webix -->
+    <script src="https://cdn.webix.com/edge/webix.js"></script>
+    <link rel="stylesheet" href="https://cdn.webix.com/edge/webix.css" type="text/css">
+    <style>
+        html, body {
+            height: 100%;
+            width: 100%;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .webix_view {
+            font-family: Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        webix.ui({
+            view: "window",
+            id: "login_window",
+            position: "center",
+            modal: true,
+            head: "Login",
+            body: {
+                view: "form",
+                id: "login_form",
+                width: 300,
+                elements: [
+                    { view: "text", label: "Email", name: "email", labelWidth: 80 },
+                    { view: "text", label: "Senha", type: "password", name: "password", labelWidth: 80 },
+                    {
+                        margin: 10,
+                        cols: [
+                            { 
+                                view: "button", 
+                                value: "Login", 
+                                css: "webix_primary", 
+                                click: async function() {
+                                    const form = $$("login_form");
+                                    if (form.validate()) {
+                                        // Coletar dados do formulário
+                                        const data = form.getValues();
+    
+                                        // Fazer requisição ao servidor
+                                        try {
+                                            const response = await webix.ajax().post("/login", data);
+                                            webix.message("Login bem-sucedido!");
+                                            window.location = "/sense/index.html"; // Redireciona se sucesso
+                                        } catch (error) {
+                                            const errorMessage = error.json().error || "Erro ao fazer login.";
+                                            webix.message({ type: "error", text: errorMessage });
+                                        }
+                                    } else {
+                                        webix.message({ type: "error", text: "Preencha todos os campos corretamente" });
+                                    }
+                                }
+                            },
+                            { 
+                                view: "button", 
+                                value: "Cancelar", 
+                                click: function() {
+                                    $$("login_form").clear();
+                                }
+                            }
+                        ]
+                    }
+                ],
+                rules: {
+                    "email": webix.rules.isEmail,
+                    "password": webix.rules.isNotEmpty
+                }
+            }
+        });
+    
+        $$("login_window").show();
+    </script>
+    
+</body>
+</html>

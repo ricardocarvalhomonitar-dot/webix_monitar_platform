@@ -1,0 +1,93 @@
+/*SIDETOOLS*/
+/*Station name element*/
+
+.listGrpStationNum{color: #98a4af;font-weight: 410;font-size: 14px;margin-right: 24px;float: right;}
+
+.listGrpStation{color: #444;font-weight: 410;font-size: 14px;margin-bottom: 0px;margin-right: 0px;}
+
+.listStation_container{padding: 4px 0px 4px 0px;display: flex;}
+
+.listStation_block_l{flex: 1;background-color: #fff;box-sizing: border-box;}
+
+.listStation_block_r{width: 25px;background-color: #fff;box-sizing: border-box;}
+
+.listStation_container::after {content: "";display: table;clear: both;}
+
+.listStation{color: #444;font-weight: 410;font-size: 0.895em;line-height: 1.5em;white-space: normal;word-wrap: break-word;display: inline-block;text-align: justify;}
+
+.listStation_id{font-weight: 600;color: DodgerBlue;line-height: 2.2em;text-align: left;}
+
+.system_checkbox{margin-left: 15px;}
+
+.listStationType{position: absolute;right: 9px;text-align: right;margin-top:-27px;background-color: #e8ebee;border-radius: 4px;padding: 3px 2px 1px 3px;line-height: 16px;}
+
+.sidetools-src{color: #abb5be;font-weight: 410;text-transform: uppercase;font-size: 0.89em;}
+
+
+/*Comparative Analises*/
+#main_title{
+    font-size: 34px;
+    line-height: 36px;
+    /* font-family: 'Segoe UI'; */
+    color: rgb(58, 58, 58);
+    margin-left: 30px;
+    margin-top: 20px
+}
+
+#compartive_types{
+    font-size: 18px;
+    line-height: 20px;
+    /* font-family: 'Segoe UI'; */
+    color: #1ca1c1;
+    /* text-transform: uppercase; */
+    font-weight: normal;
+    margin-left: 30px;
+    margin-top: 5px
+}
+
+.series_list_table .webix_ss_header .webix_hs_center div{
+    background-color: white !important;
+}
+
+#time_span{
+    color: #666e7a;
+}
+
+#comparative_sensor_show {
+    font-size: 24px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    overflow: hidden;
+    color: #666e7a;
+}
+
+.materialIcon .webix_icon {
+    font-family: 'Material Symbols Outlined';
+    font-size: 24px;
+}
+
+.csv .webix_icon::before {
+    content: 'csv';
+}
+
+.png .webix_icon::before {
+    content: 'file_png';
+}
+
+.json .webix_icon::before {
+    content: 'file_json';
+}
+
+.no-spinner input[type="number"] {
+    -moz-appearance: textfield; /* Para Firefox */
+    -webkit-appearance: none; /* Para navegadores baseados em Webkit */
+    appearance: none; /* Padrão para navegadores modernos */
+    margin: 0; /* Remove margens */
+}
+
+.no-spinner input[type="number"]::-webkit-inner-spin-button,
+.no-spinner input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none; /* Remove as setas */
+    margin: 0; /* Remove margens */
+}

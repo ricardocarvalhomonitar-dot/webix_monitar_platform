@@ -1,0 +1,4 @@
+ mongoexport --host localhost --db monitar --collection monitar_657c6270b667e500200b3c33 --type csv --query '{"dt":{"$gte":"isoDate(2024-10-01T00:00)","$lte":"isoDate(2024-10-31T23:59)"}}' --fields dt,wl,wt,wtv,wtvt,ec1,wfavg,wfmax,wfmin --out ac1.csv
+ mongoexport --host localhost --db monitar --collection monitar_6581ca2e0b886c001c2e8141 --type csv --query '{"dt":{"$gte":"isoDate(2024-10-01T00:00)","$lte":"isoDate(2024-10-31T23:59)"}}' --fields dt,wl,wt,wtv,wtvt,ec1,wfavg,wfmax,wfmin --out ac2.csv
+
+"wl","wt","wtv","wtvt","ec1","wfavg","wfmax","wfmin"S
